@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pegawai - SIMPEG Bank Nusantara Mandiri</title>
+    <title>Data Pegawai (64) - SIMPEG Bank Nusantara Mandiri</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,14 +25,30 @@
         <main class="main-content">
             <header>
                 <h1>Data Pegawai Bank</h1>
-                <p>Daftar lengkap pegawai aktif pada unit operasional dan cabang</p>
+                <p>Daftar lengkap 64 pegawai aktif (45 Organik &amp; 19 Kontrak/ODP) - KCU &amp; KCP</p>
             </header>
 
+            <section class="cards">
+                <div class="card">
+                    <h3>Total Pegawai</h3>
+                    <p class="number" id="total-count">64</p>
+                </div>
+                <div class="card">
+                    <h3>Pegawai Tetap (Organik)</h3>
+                    <p class="number" id="organik-count">45</p>
+                </div>
+                <div class="card">
+                    <h3>Kontrak (PKWT) &amp; ODP</h3>
+                    <p class="number" id="non-organik-count">19</p>
+                </div>
+            </section>
+
             <section class="table-section">
-                <h2>Daftar Pegawai Aktif</h2>
+                <h2>Daftar 64 Pegawai Aktif</h2>
                 <table>
                     <thead>
                         <tr>
+                            <th>No</th>
                             <th>NPP</th>
                             <th>Nama Lengkap</th>
                             <th>Jabatan</th>
@@ -40,43 +57,89 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>BNM-1042</strong></td>
-                            <td>Hendra Gunawan, M.M.</td>
-                            <td>Branch Manager</td>
-                            <td>KCU Sudirman (001)</td>
-                            <td><span class="badge organik">Organik</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
-                        </tr>
-                        <tr>
-                            <td><strong>BNM-2105</strong></td>
-                            <td>Nadia Putri, S.Ak.</td>
-                            <td>Customer Service</td>
-                            <td>KCU Sudirman (001)</td>
-                            <td><span class="badge organik">Organik</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
-                        </tr>
-                        <tr>
-                            <td><strong>BNM-3089</strong></td>
-                            <td>Dimas Pratama, S.E.</td>
-                            <td>Account Officer</td>
-                            <td>KCP Thamrin (014)</td>
-                            <td><span class="badge odp">ODP</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
-                        </tr>
-                        <tr>
-                            <td><strong>BNM-4112</strong></td>
-                            <td>Sari Wulandari</td>
-                            <td>Teller</td>
-                            <td>KCP Gatot Subroto (022)</td>
-                            <td><span class="badge kontrak">PKWT</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="tabel-pegawai"></tbody>
                 </table>
             </section>
         </main>
     </div>
+
+    <script>
+        const daftarNama = [
+            "Hendra Gunawan, M.M.", "Nadia Putri, S.Ak.", "Dimas Pratama, S.E.", "Sari Wulandari",
+            "Rizky Saputra, S.E.", "Ayu Lestari, S.M.", "Budi Santoso, S.Kom.", "Dewi Anggraini, S.E.",
+            "Fajar Nugroho, S.Ak.", "Citra Kirana, S.M.", "Agus Salim, S.E.", "Maya Indah, S.Psi.",
+            "Doni Kurniawan, S.E.", "Rina Marlina, S.Ak.", "Teguh Wijaya, S.T.", "Putri Maharani, S.M.",
+            "Heri Susanto, S.E.", "Larasati Dewi, S.Ak.", "Wahyu Hidayat, S.Kom.", "Dian Pertiwi, S.E.",
+            "Arif Rahman, S.M.", "Ratna Sari, S.Ak.", "Yusuf Maulana, S.E.", " Fitri Handayani, S.M.",
+            "Gilang Ramadhan, S.E.", "Mega Kusuma, S.Ak.", "Bayu Prakoso, S.Kom.", "Indah Cahyani, S.E.",
+            "Rudi Hartono, S.M.", "Tiara Prameswari, S.Ak.", "Andi Wijaya, S.E.", "Siska Amelia, S.M.",
+            "Bagus Setiawan, S.Ak.", "Novianti Putri, S.E.", "Eko Prasetyo, S.Kom.", "Wulan Dari, S.M.",
+            "Lukman Hakim, S.E.", "Aulia Rahma, S.Ak.", "Reza Pahlevi, S.M.", "Kiki Amalia, S.E.",
+            "Taufik Hidayat, S.Ak.", "Melati Sukma, S.M.", "Zaki Mubarak, S.E.", "Vina Panduwinata, S.Ak.",
+            "Yoga Pratama, S.Kom.", "Karina Putri, S.E.", "Darmawan Putra, S.M.", "Nisa Khoirunnisa, S.Ak.",
+            "Irwan Setiadi, S.E.", "Lina Marliana, S.M.", "Robbyansyah, S.Kom.", "Tari Oktaviani, S.E.",
+            "Hafiz Al-Fayed, S.Ak.", "Gita Gutawa, S.M.", "Ferry Irawan, S.E.", "Bella Saphira, S.Ak.",
+            "Candra Wijaya, S.M.", "Monita Tahalea, S.E.", "Bambang Pamungkas, S.Kom.", "Raisa Andriana, S.Ak.",
+            "Aldi Taher, S.E.", "Marsha Timothy, S.M.", "kevin Julio, S.Ak.", "Chika Jessica, S.E."
+        ];
+
+        const jabatanList = [
+            "Branch Manager", "Customer Service", "Account Officer", "Teller",
+            "Back Office", "Funding Officer", "Credit Analyst", "Security"
+        ];
+
+        const cabangList = [
+            "KCU Sudirman (001)",
+            "KCP Thamrin (014)",
+            "KCP Gatot Subroto (022)",
+            "KCP Kuningan (035)"
+        ];
+
+        const tbody = document.getElementById("tabel-pegawai");
+        let organikCount = 0;
+        let nonOrganikCount = 0;
+
+        for (let i = 0; i < 64; i++) {
+            const no = i + 1;
+            const npp = "BNM-" + String(1001 + i).padStart(4, "0");
+            const nama = daftarNama[i] || ("Pegawai Bank " + no);
+            const jabatan = i === 0 ? "Branch Manager" : jabatanList[i % jabatanList.length];
+            const cabang = cabangList[i % cabangList.length];
+
+            // 45 pertama Organik, sisanya 19 terbagi ODP dan PKWT
+            let statusLabel = "Organik";
+            let statusClass = "organik";
+
+            if (i < 45) {
+                statusLabel = "Organik";
+                statusClass = "organik";
+                organikCount++;
+            } else if (i % 2 === 0) {
+                statusLabel = "ODP";
+                statusClass = "odp";
+                nonOrganikCount++;
+            } else {
+                statusLabel = "PKWT";
+                statusClass = "kontrak";
+                nonOrganikCount++;
+            }
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${no}</td>
+                <td><strong>${npp}</strong></td>
+                <td>${nama}</td>
+                <td>${jabatan}</td>
+                <td>${cabang}</td>
+                <td><span class="badge ${statusClass}">${statusLabel}</span></td>
+                <td><button class="btn-edit" onclick="alert('NPP: ${npp}\\nNama: ${nama}\\nJabatan: ${jabatan}\\nCabang: ${cabang}\\nStatus: ${statusLabel}')">Detail</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        document.getElementById("total-count").textContent = "64";
+        document.getElementById("organik-count").textContent = organikCount;
+        document.getElementById("non-organik-count").textContent = nonOrganikCount;
+    </script>
 </body>
 </html>
