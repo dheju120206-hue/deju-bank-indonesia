@@ -1,0 +1,239 @@
+:root {
+    --bank-navy: #0a2540;       /* Biru gelap korporat perbankan */
+    --bank-blue: #1d4ed8;       /* Biru aksen aktif */
+    --bank-gold: #d97706;       /* Aksen emas perbankan */
+    --bg-light: #f1f5f9;
+    --text-dark: #0f172a;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background-color: var(--bank-navy);
+    color: var(--white);
+    padding: 25px 20px;
+    border-right: 4px solid var(--bank-gold);
+}
+
+.brand h2 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.brand .subtitle {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+    margin-bottom: 35px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 12px;
+}
+
+.sidebar ul li a {
+    color: #e2e8f0;
+    text-decoration: none;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar ul li a:hover, .sidebar ul li a.active {
+    background-color: var(--bank-blue);
+    color: var(--white);
+    font-weight: 600;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+}
+
+header {
+    margin-bottom: 25px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 15px;
+}
+
+header h1 {
+    font-size: 24px;
+    color: var(--bank-navy);
+}
+
+header p {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    border-top: 4px solid var(--bank-navy);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.card .number {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--bank-navy);
+    margin-top: 8px;
+}
+
+/* Form & Table Sections */
+.form-section, .table-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+
+h2 {
+    margin-bottom: 18px;
+    font-size: 18px;
+    color: var(--bank-navy);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-submit {
+    background-color: var(--bank-navy);
+    color: var(--white);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--bank-blue);
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+table th {
+    background-color: #f8fafc;
+    color: var(--bank-navy);
+    font-weight: 600;
+}
+
+/* Badges Status Kepegawaian Bank */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.organik {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge.odp {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.badge.kontrak {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.btn-edit {
+    background-color: #f1f5f9;
+    color: var(--bank-navy);
+    border: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-edit:hover {
+    background-color: #e2e8f0;
+}
