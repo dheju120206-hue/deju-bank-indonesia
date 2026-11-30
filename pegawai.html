@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pegawai - SIMPEG Bank Nusantara Mandiri</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>SIMPEG BANK</h2>
+                <p class="subtitle">PT Bank Nusantara Mandiri Tbk</p>
+            </div>
+            <ul>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="pegawai.html" class="active">Data Pegawai</a></li>
+                <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
+                <li><a href="absensi.html">Absensi</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Data Pegawai Bank</h1>
+                <p>Daftar lengkap pegawai aktif pada unit operasional dan cabang</p>
+            </header>
+
+            <section class="table-section">
+                <h2>Daftar Pegawai Aktif</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>NPP</th>
+                            <th>Nama Lengkap</th>
+                            <th>Jabatan</th>
+                            <th>Unit / Cabang</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>BNM-1042</strong></td>
+                            <td>Hendra Gunawan, M.M.</td>
+                            <td>Branch Manager</td>
+                            <td>KCU Sudirman (001)</td>
+                            <td><span class="badge organik">Organik</span></td>
+                            <td><button class="btn-edit">Detail</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BNM-2105</strong></td>
+                            <td>Nadia Putri, S.Ak.</td>
+                            <td>Customer Service</td>
+                            <td>KCU Sudirman (001)</td>
+                            <td><span class="badge organik">Organik</span></td>
+                            <td><button class="btn-edit">Detail</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BNM-3089</strong></td>
+                            <td>Dimas Pratama, S.E.</td>
+                            <td>Account Officer</td>
+                            <td>KCP Thamrin (014)</td>
+                            <td><span class="badge odp">ODP</span></td>
+                            <td><button class="btn-edit">Detail</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>BNM-4112</strong></td>
+                            <td>Sari Wulandari</td>
+                            <td>Teller</td>
+                            <td>KCP Gatot Subroto (022)</td>
+                            <td><span class="badge kontrak">PKWT</span></td>
+                            <td><button class="btn-edit">Detail</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

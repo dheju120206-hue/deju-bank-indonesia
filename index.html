@@ -3,37 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIMPEG - Bank Nusantara Mandiri</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Dashboard - SIMPEG Bank Nusantara Mandiri</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
     <div class="container">
-        <!-- Sidebar Navigasi -->
         <aside class="sidebar">
             <div class="brand">
                 <h2>SIMPEG BANK</h2>
                 <p class="subtitle">PT Bank Nusantara Mandiri Tbk</p>
             </div>
             <ul>
-                <li><a href="#" class="active">Dashboard Cabang</a></li>
-                <li><a href="#data-pegawai">Data Pegawai Bank</a></li>
-                <li><a href="#tambah-pegawai">Registrasi Pegawai</a></li>
-                <li><a href="#mutasi">Mutasi & Penempatan</a></li>
+                <li><a href="index.html" class="active">Dashboard</a></li>
+                <li><a href="pegawai.html">Data Pegawai</a></li>
+                <li><a href="tambah-pegawai.html">Tambah Pegawai</a></li>
+                <li><a href="absensi.html">Absensi</a></li>
             </ul>
         </aside>
 
-        <!-- Konten Utama -->
         <main class="main-content">
             <header>
-                <h1>Sistem Informasi Kepegawaian Perbankan</h1>
-                <p>Kantor Cabang Utama (KCU) - Operasional 2026</p>
+                <h1>Dashboard Kepegawaian Cabang</h1>
+                <p>Kantor Cabang Utama (KCU) - Periode Operasional 2026</p>
             </header>
 
-            <!-- Ringkasan Statistik Pegawai Bank -->
             <section class="cards">
                 <div class="card">
-                    <h3>Total Pegawai Cabang</h3>
+                    <h3>Total Pegawai</h3>
                     <p class="number">64</p>
                 </div>
                 <div class="card">
@@ -41,73 +37,21 @@
                     <p class="number">45</p>
                 </div>
                 <div class="card">
-                    <h3>Pegawai Kontrak / Alih Daya</h3>
+                    <h3>Kontrak (PKWT) & ODP</h3>
                     <p class="number">19</p>
                 </div>
             </section>
 
-            <!-- Form Input Data Pegawai Bank -->
-            <section id="tambah-pegawai" class="form-section">
-                <h2>Tambah Data Pegawai Baru</h2>
-                <form action="#" method="POST">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="npp">NPP (Nomor Pokok Pegawai)</label>
-                            <input type="text" id="npp" placeholder="Contoh: BNM-2026088" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="nama">Nama Lengkap & Gelar</label>
-                            <input type="text" id="nama" placeholder="Contoh: Rina Marlina, S.E." required>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="jabatan">Jabatan / Posisi</label>
-                            <select id="jabatan">
-                                <option value="Teller">Teller</option>
-                                <option value="Customer Service">Customer Service (CS)</option>
-                                <option value="Account Officer">Account Officer (Kredit)</option>
-                                <option value="Back Office">Back Office / Operasional</option>
-                                <option value="Branch Manager">Branch Manager</option>
-                                <option value="Security">Security / Keamanan</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="cabang">Penempatan Kantor Cabang</label>
-                            <select id="cabang">
-                                <option value="KCU Sudirman (Kode: 001)">KCU Sudirman (Kode: 001)</option>
-                                <option value="KCP Thamrin (Kode: 014)">KCP Thamrin (Kode: 014)</option>
-                                <option value="KCP Gatot Subroto (Kode: 022)">KCP Gatot Subroto (Kode: 022)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="status">Status Kepegawaian</label>
-                        <select id="status">
-                            <option value="Organik">Pegawai Tetap (Organik)</option>
-                            <option value="PKWT">Kontrak (PKWT)</option>
-                            <option value="ODP">Officer Development Program (ODP)</option>
-                        </select>
-                    </div>
-
-                    <button type="submit" class="btn-submit">Simpan Data Pegawai</button>
-                </form>
-            </section>
-
-            <!-- Tabel Data Pegawai Bank -->
-            <section id="data-pegawai" class="table-section">
-                <h2>Daftar Pegawai Aktif</h2>
+            <section class="table-section">
+                <h2>Ringkasan Pegawai Terbaru</h2>
                 <table>
                     <thead>
                         <tr>
                             <th>NPP</th>
                             <th>Nama Lengkap</th>
                             <th>Jabatan</th>
-                            <th>Unit / Cabang</th>
+                            <th>Cabang</th>
                             <th>Status</th>
-                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -117,7 +61,6 @@
                             <td>Branch Manager</td>
                             <td>KCU Sudirman (001)</td>
                             <td><span class="badge organik">Organik</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
                         </tr>
                         <tr>
                             <td><strong>BNM-2105</strong></td>
@@ -125,7 +68,6 @@
                             <td>Customer Service</td>
                             <td>KCU Sudirman (001)</td>
                             <td><span class="badge organik">Organik</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
                         </tr>
                         <tr>
                             <td><strong>BNM-3089</strong></td>
@@ -133,21 +75,11 @@
                             <td>Account Officer</td>
                             <td>KCP Thamrin (014)</td>
                             <td><span class="badge odp">ODP</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
-                        </tr>
-                        <tr>
-                            <td><strong>BNM-4112</strong></td>
-                            <td>Sari Wulandari</td>
-                            <td>Teller</td>
-                            <td>KCP Gatot Subroto (022)</td>
-                            <td><span class="badge kontrak">PKWT</span></td>
-                            <td><button class="btn-edit">Detail</button></td>
                         </tr>
                     </tbody>
                 </table>
             </section>
         </main>
     </div>
-
 </body>
 </html>
